@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>살림핏 AI 쇼츠 MVP</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>살림핏 AI 쇼츠 MVP</h1>
+            <p>원본 영상과 주제만 넣고 쇼츠 초안을 바로 만듭니다.</p>
+          </div>
+          <span id="status" class="status">준비됨</span>
+        </header>
+
+        <div class="grid">
+          <form id="mvp-form" class="panel">
+            <h2>입력</h2>
+
+            <label>
+              원본 영상
+              <input id="video" type="file" accept="video/*" multiple required />
+              <span class="hint">여러 파일을 선택하면 선택한 순서대로 이어붙입니다.</span>
+            </label>
+
+            <label>
+              주제
+              <input id="topic" type="text" placeholder="예: 싱크대 물때 제거" />
+            </label>
+
+            <label>
+              콘텐츠 유형
+              <select id="contentType">
+                <option>청소 꿀팁</option>
+                <option>주방 꿀팁</option>
+                <option>수납 꿀팁</option>
+                <option>보관 꿀팁</option>
+                <option>생활 꿀팁</option>
+                <option>살림템 소개</option>
+              </select>
+            </label>
+
+            <label>
+              영상 길이
+              <input id="duration" type="number" value="30" min="10" max="90" />
+            </label>
+
+            <label>
+              장면 설명
+              <textarea id="scene" placeholder="예: 물때 보여줌 → 세제 뿌림 → 솔로 닦음 → 물로 헹굼 → 결과 보여줌"></textarea>
+            </label>
+
+            <label class="check">
+              <input id="includeSales" type="checkbox" />
+              판매 요소 포함
+            </label>
+
+            <div class="actions">
+              <button id="analyze" type="button">영상 자동 분석</button>
+              <button type="submit">대본 생성</button>
+              <button id="render" type="button" disabled>영상 만들기</button>
+            </div>
+          </form>
+
+          <section class="panel output">
+            <h2>결과</h2>
+
+            <label>
+              TTS 대본
+              <textarea id="ttsScript" class="large"></textarea>
+            </label>
+
+            <label>
+              자막
+              <textarea id="captions"></textarea>
+            </label>
+
+            <div class="meta">
+              <div>
+                <h3>제목</h3>
+                <ul id="titles"></ul>
+              </div>
+              <div>
+                <h3>썸네일</h3>
+                <ul id="thumbs"></ul>
+              </div>
+              <div>
+                <h3>해시태그</h3>
+                <p id="hashtags"></p>
+              </div>
+              <div>
+                <h3>다운로드</h3>
+                <p id="download"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
